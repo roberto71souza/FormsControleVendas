@@ -1,6 +1,7 @@
 ﻿using AppControleVendas.Dao;
 using AppControleVendas.Model;
 using System;
+using System.Data;
 using System.Windows.Forms;
 
 namespace AppControleVendas.View
@@ -111,11 +112,22 @@ namespace AppControleVendas.View
             if (usuarioAtualizado)
             {
                 MessageBox.Show("Cliente atualizado com sucessso!!");
+                dgCadastroClientes.DataSource = clienteDao.ListarClientes();
             }
             else
             {
                 MessageBox.Show("Erro ao atualizar cliente!");
             }
+        }
+
+        private void btnPesquisar_Click(object sender, EventArgs e)
+        {
+            ClienteDao clienteDao = new ClienteDao();
+            string nomeCliente = txtPesquisar.Text;
+
+            DataTable pesquisaClientes = clienteDao.BuscarClientePorNome(nomeCliente);
+
+            dgCadastroClientes.DataSource = pesquisaClientes;
         }
     }
 }

@@ -150,25 +150,29 @@ namespace AppControleVendas.Dao
             }
         }
 
-        public Cliente BuscarClientePorCpf(string cpf)
+        public DataTable BuscarClientePorNome(string nome)
         {
             try
             {
                 string query = @"select id, nome, rg, cpf, email, telefone, celular, cep, endereco, numero, complemento, bairro, cidade, estado 
                                  from tb_clientes
-                                 where cpf = @cpf;";
+                                 where nome = @nome;";
                 Cliente cliente = new Cliente();
                 SqlCommand sqlCommand = new SqlCommand(query, Conexao);
+                DataTable dataTableCliente = new DataTable();
 
-                sqlCommand.Parameters.AddWithValue("@cpf", cpf);
+                sqlCommand.Parameters.AddWithValue("@nome", nome);
 
                 Conexao.Open();
 
                 sqlCommand.ExecuteNonQuery();
 
+                SqlDataAdapter adapter = new SqlDataAdapter(sqlCommand);
+                adapter.Fill(dataTableCliente);
+
                 Conexao.Close();
 
-                return null;
+                return dataTableCliente;
             }
             catch (Exception ex)
             {
