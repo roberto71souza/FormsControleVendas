@@ -1,0 +1,74 @@
+create database projetoVendas;
+
+create table tb_clientes
+(
+id int identity(1,1) primary key,
+nome varchar(100),
+rg varchar(30),
+cpf varchar(20),
+email varchar(100),
+telefone varchar(30),
+celular varchar(30),
+cep varchar(20),
+endereco varchar(255),
+numero int,
+complemento varchar(255),
+bairro varchar(100),
+cidade varchar(100),
+estado varchar(2)
+);
+
+create table tb_fornecedores
+(
+id int identity(1,1) primary key,
+nome varchar(100),
+cnpj  varchar(30),
+email varchar(100),
+telefone varchar(30),
+celular varchar(30),
+cep varchar(20),
+endereco varchar(255),
+numero int,
+complemento varchar(100),
+bairro varchar(100),
+cidade varchar(100),
+estado varchar(2)
+);
+
+create table tb_produtos
+(
+id int identity(1,1) primary key,
+descricao varchar(100),
+preco decimal(10,2),
+qtd_estoque int,
+fornecedor_id int,
+
+foreign key (fornecedor_id) references tb_fornecedores(id)
+);
+
+create table tb_vendas
+(
+id int identity(1,1) primary key,
+cliente_id int,
+data_venda date,
+total_venda decimal(10,2),
+observacoes varchar(255),
+
+foreign key (cliente_id) references tb_clientes(id)
+);
+
+create table tb_itensvendas
+(
+id int identity(1,1) primary key,
+venda_id int,
+produto_id int,
+quantidade int,
+subtotal decimal(10,2),
+
+foreign key (venda_id) references tb_venda(id),
+foreign key (produto_id) references tb_produto(id)
+);
+
+
+insert into tb_clientes(nome, rg, cpf, email, telefone, celular, cep, endereco, numero, complemento, bairro, cidade, estado)
+			values("","","","","","","","",,"","","","");
