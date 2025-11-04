@@ -72,3 +72,15 @@ foreign key (produto_id) references tb_produto(id)
 
 insert into tb_clientes(nome, rg, cpf, email, telefone, celular, cep, endereco, numero, complemento, bairro, cidade, estado)
 			values("","","","","","","","",,"","","","");
+
+delete from tb_clientes where id = 0
+
+select id, nome, rg, cpf, email, telefone, celular, cep, endereco, numero, complemento, bairro, cidade, estado from tb_clientes;
+
+select id, nome, rg, cpf, email, telefone, celular, cep, endereco, numero, complemento, bairro, cidade, estado 
+from tb_clientes
+where cpf = @cpf;
+
+update tb_clientes 
+set nome=nome, rg=rg, cpf=cpf, email=email, telefone=telefone, celular=celular, cep=cep, endereco=endereco, numero=numero, complemento=complemento, bairro=bairro, cidade=cidade, estado=estado  
+where id = id;
