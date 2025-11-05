@@ -13,6 +13,12 @@ namespace AppControleVendas.View
             InitializeComponent();
         }
 
+        private void FrmClientes_Load(object sender, EventArgs e)
+        {
+            ClienteDao clienteDao = new ClienteDao();
+            dgCadastroClientes.DataSource = clienteDao.ListarClientes();
+        }
+
         private void btnNovo_Click(object sender, EventArgs e)
         {
 
@@ -76,15 +82,16 @@ namespace AppControleVendas.View
             cliente.Cidade = txtCidade.Text;
             cliente.Estado = cbEstado.Text;
 
-            bool clienteExcluido = clienteDao.CadastrarCliente(cliente);
+            bool clienteCadastrado = clienteDao.CadastrarCliente(cliente);
 
-            if (clienteExcluido)
+            if (clienteCadastrado)
             {
-                MessageBox.Show("Cliente excluido com sucessso!!");
+                MessageBox.Show("Cliente Cadastrado com sucessso!!");
+                dgCadastroClientes.DataSource = clienteDao.ListarClientes();
             }
             else
             {
-                MessageBox.Show("Erro ao excluir cliente!");
+                MessageBox.Show("Erro ao Cadastrado cliente!");
             }
         }
 
@@ -129,5 +136,7 @@ namespace AppControleVendas.View
 
             dgCadastroClientes.DataSource = pesquisaClientes;
         }
+
+
     }
 }

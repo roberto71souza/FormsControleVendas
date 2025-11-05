@@ -45,7 +45,6 @@ namespace AppControleVendas.Dao
 
                 int rowsEffect = queryCoommand.ExecuteNonQuery();
 
-
                 Conexao.Close();
 
                 return (rowsEffect > 0) ? true : false;
@@ -156,12 +155,12 @@ namespace AppControleVendas.Dao
             {
                 string query = @"select id, nome, rg, cpf, email, telefone, celular, cep, endereco, numero, complemento, bairro, cidade, estado 
                                  from tb_clientes
-                                 where nome = @nome;";
+                                 where nome like @nome;";
                 Cliente cliente = new Cliente();
                 SqlCommand sqlCommand = new SqlCommand(query, Conexao);
                 DataTable dataTableCliente = new DataTable();
 
-                sqlCommand.Parameters.AddWithValue("@nome", nome);
+                sqlCommand.Parameters.AddWithValue("@nome", $"%{nome}%");
 
                 Conexao.Open();
 
