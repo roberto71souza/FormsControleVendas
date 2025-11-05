@@ -15,8 +15,8 @@ namespace AppControleVendas.View
 
         private void FrmClientes_Load(object sender, EventArgs e)
         {
-            ClienteDao clienteDao = new ClienteDao();
-            dgCadastroClientes.DataSource = clienteDao.ListarClientes();
+            /*ClienteDao clienteDao = new ClienteDao();
+            dgCadastroClientes.DataSource = clienteDao.ListarClientes();*/
         }
 
         private void btnNovo_Click(object sender, EventArgs e)
@@ -134,9 +134,46 @@ namespace AppControleVendas.View
 
             DataTable pesquisaClientes = clienteDao.BuscarClientePorNome(nomeCliente);
 
-            dgCadastroClientes.DataSource = pesquisaClientes;
+            if (dgCadastroClientes.Rows.Count >= 0)
+            {
+                dgCadastroClientes.DataSource = clienteDao.ListarClientes();
+            }
+            else
+            {
+                dgCadastroClientes.DataSource = pesquisaClientes;
+            }
         }
 
+        private void txtPesquisar_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            ClienteDao clienteDao = new ClienteDao();
+            string nomeCliente = txtPesquisar.Text;
 
+            DataTable pesquisaClientes = clienteDao.BuscarClientePorNome(nomeCliente);
+
+            if (dgCadastroClientes.Rows.Count >= 0)
+            {
+                dgCadastroClientes.DataSource = clienteDao.ListarClientes();
+            }
+            else
+            {
+                dgCadastroClientes.DataSource = pesquisaClientes;
+            }
+        }
+
+        private void btnBuscarCep_Click(object sender, EventArgs e)
+        {
+            Cliente cliente = new Cliente();
+            cliente.Cep = maskTxtCep.Text;
+
+            Endereco endereco = cliente.PesquisarEndereço();
+
+            txtEndereco.Text = endereco.Logradouro;
+            txtBairro.Text = endereco.Bairro;
+            txtNumero.Text = endereco.Logradouro;
+            txtComplemento.Text = endereco.Complemento;
+            txtCidade.Text = endereco.Localidade;
+            cbEstado.Text = endereco.Uf;
+        }
     }
 }
